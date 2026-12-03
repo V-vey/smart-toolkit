@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self' data: gap: https://ssl.gstatic.com 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; connect-src 'self' https://cdn.jsdelivr.net; img-src 'self' data: content:; media-src *"
+    />
+    <meta
+      name="viewport"
+      content="viewport-fit=cover, width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no"
+    />
+    <meta name="color-scheme" content="light" />
+    <title>Smart Toolkit</title>
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/@ionic/core@7.8.5/css/ionic.bundle.css"
+    />
+    <link rel="stylesheet" href="css/index.css" />
+    <script
+      type="module"
+      src="https://cdn.jsdelivr.net/npm/@ionic/core@7.8.5/dist/ionic/ionic.esm.js"
+    ></script>
+    <script
+      type="module"
+      src="https://cdn.jsdelivr.net/npm/ionicons@7.2.2/dist/ionicons/ionicons.esm.js"
+    ></script>
+  </head>
+  <body>
+    <ion-app>
+      <div class="ion-page">
+        <ion-content>
+          <!-- LEVEL: accelerometer -->
+          <section class="screen" id="level">
+            <ion-chip color="primary"
+              ><ion-label>Accelerometer</ion-label></ion-chip
+            >
+            <h1>Level</h1>
+            <p class="sub">Lay the phone flat on a surface.</p>
+            <div class="dial">
+              <div class="hl"></div>
+              <div class="vl"></div>
+              <div class="ring r1"></div>
+              <div class="ring r2"></div>
+              <div class="bubble" id="bubble"></div>
+            </div>
+            <div class="row">
+              <ion-card
+                ><ion-card-content
+                  ><p class="lbl">Tilt X</p>
+                  <p class="val" id="tx">0.0°</p></ion-card-content
+                ></ion-card
+              >
+              <ion-card
+                ><ion-card-content
+                  ><p class="lbl">Tilt Y</p>
+                  <p class="val" id="ty">0.0°</p></ion-card-content
+                ></ion-card
+              >
+            </div>
+            <ion-card
+              ><ion-card-content class="status"
+                ><span class="dot" id="dot"></span
+                ><b id="lvlText">Waiting for sensor…</b></ion-card-content
+              ></ion-card
+            >
+            <ion-button expand="block" id="calBtn"
+              >Calibrate to this surface</ion-button
+            >
+          </section>
+
+          <!-- SPIN: gyroscope -->
+          <section class="screen" id="spin" hidden>
+            <ion-chip color="primary"
+              ><ion-label>Gyroscope</ion-label></ion-chip
+            >
+            <h1>Spin Meter</h1>
+            <p class="sub" id="spinSub">Rotate the phone as fast as you can.</p>
+            <div class="gauge">
+              <svg
+                width="240"
+                height="240"
+                viewBox="0 0 240 240"
+                aria-hidden="true"
+              >
+                <circle
+                  cx="120"
+                  cy="120"
+                  r="100"
+                  fill="none"
+                  stroke="#E4DFD3"
+                  stroke-width="16"
+                />
+                <circle
+                  id="arc"
+                  cx="120"
+                  cy="120"
+                  r="100"
+                  fill="none"
+                  stroke="#0F766E"
+                  stroke-width="16"
+                  stroke-linecap="round"
+                  stroke-dasharray="0 628"
+                  transform="rotate(-90 120 120)"
+                />
+              </svg>
+              <div class="gtext">
+                <span id="spinVal">0</span><small>degrees per second</small>
+              </div>
+            </div>
+            <div class="row">
+              <ion-card
+                ><ion-card-content
+                  ><p class="lbl">Peak speed</p>
+                  <p class="val" id="peak">0 °/s</p></ion-card-content
+                ></ion-card
+              >
+              <ion-card
+                ><ion-card-content
+                  ><p class="lbl">Main axis</p>
+                  <p class="val" id="axis">–</p></ion-card-content
+                ></ion-card
+              >
+            </div>
+            <ion-card
+              ><ion-card-content>
+                <p class="lbl" id="chText">Spin challenge: reach 360 °/s</p>
+                <ion-progress-bar
+                  id="chBar"
+                  value="0"
+                ></ion-progress-bar> </ion-card-content
+            ></ion-card>
+            <ion-button expand="block" id="chBtn">Start challenge</ion-button>
+          </section>
+
+          <!-- COMPASS: magnetometer -->
+          <section class="screen" id="compass" hidden>
+            <ion-chip color="primary"
+              ><ion-label>Magnetometer</ion-label></ion-chip
+            >
+            <h1>Compass</h1>
+            <p class="sub">Hold the phone flat to read direction.</p>
+            <svg
+              class="cdial"
+              width="260"
+              height="260"
+              viewBox="0 0 260 260"
+              role="img"
+              aria-label="Compass dial"
+            >
+              <circle
+                cx="130"
+                cy="130"
+                r="127"
+                fill="#fff"
+                stroke="#CFC9BA"
+                stroke-width="2"
+              />
+              <g
+                font-size="16"
+                font-weight="700"
+                fill="#1B2421"
+                text-anchor="middle"
+              >
+                <text x="130" y="30">N</text>
+                <text x="236" y="136">E</text>
+                <text x="130" y="244">S</text>
+                <text x="24" y="136">W</text>
+              </g>
+              <g id="needle" transform="rotate(0 130 130)">
+                <polygon points="130,56 143,130 117,130" fill="#B45309" />
+                <polygon points="130,204 143,130 117,130" fill="#1B2421" />
+              </g>
+              <circle
+                cx="130"
+                cy="130"
+                r="6"
+                fill="#fff"
+                stroke="#1B2421"
+                stroke-width="2"
+              />
+            </svg>
+            <div class="center">
+              <span class="big" id="hdg">0° N</span>
+              <p class="sub" id="hdgSub">Facing north</p>
+            </div>
+            <div class="row">
+              <ion-card
+                ><ion-card-content
+                  ><p class="lbl">Source</p>
+                  <p class="val" id="src">–</p></ion-card-content
+                ></ion-card
+              >
+              <ion-card
+                ><ion-card-content
+                  ><p class="lbl">Heading lock</p>
+                  <p class="val" id="lockVal">Off</p></ion-card-content
+                ></ion-card
+              >
+            </div>
+            <ion-button expand="block" id="lockBtn">Lock heading</ion-button>
+          </section>
+
+          <!-- POCKET: proximity -->
+          <section class="screen" id="pocket" hidden>
+            <ion-chip color="primary"
+              ><ion-label>Proximity sensor</ion-label></ion-chip
+            >
+            <h1>Pocket Detector</h1>
+            <p class="sub">Know when your phone is covered.</p>
+            <ion-card id="pCard"
+              ><ion-card-content class="pstate">
+                <div class="pcircle">
+                  <ion-icon name="phone-portrait-outline"></ion-icon>
+                </div>
+                <p class="big" id="pState">Uncovered</p>
+                <p class="sub" id="pSub">Waiting for sensor…</p>
+              </ion-card-content></ion-card
+            >
+            <ion-card
+              ><ion-list lines="full">
+                <ion-item
+                  ><ion-toggle id="tLeave" checked
+                    >Alert if phone leaves pocket</ion-toggle
+                  ></ion-item
+                >
+                <ion-item lines="none"
+                  ><ion-toggle id="tMove"
+                    >Alert if phone is moved</ion-toggle
+                  ></ion-item
+                >
+              </ion-list></ion-card
+            >
+            <ion-button expand="block" id="armBtn">Arm Guard</ion-button>
+          </section>
+        </ion-content>
+        <ion-footer>
+          <ion-tab-bar id="bar" selected-tab="level">
+            <ion-tab-button tab="level"
+              ><ion-icon name="radio-button-on-outline"></ion-icon
+              ><ion-label>Level</ion-label></ion-tab-button
+            >
+            <ion-tab-button tab="spin"
+              ><ion-icon name="sync-outline"></ion-icon
+              ><ion-label>Spin</ion-label></ion-tab-button
+            >
+            <ion-tab-button tab="compass"
+              ><ion-icon name="compass-outline"></ion-icon
+              ><ion-label>Compass</ion-label></ion-tab-button
+            >
+            <ion-tab-button tab="pocket"
+              ><ion-icon name="phone-portrait-outline"></ion-icon
+              ><ion-label>Pocket</ion-label></ion-tab-button
+            >
+          </ion-tab-bar>
+        </ion-footer>
+      </div>
+    </ion-app>
+    <script src="cordova.js"></script>
+    <script src="js/index.js"></script>
+  </body>
+</html>
